@@ -70,7 +70,7 @@ export default function RandomClient() {
 
   return (
     <div className="flex flex-col gap-4">
-      <MemoryCard memory={memory} />
+      <MemoryCard memory={memory} showActions />
 
       {memory.material_tags.length > 0 && (
         <div className="flex flex-wrap items-center justify-center gap-2">

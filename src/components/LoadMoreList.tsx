@@ -40,7 +40,7 @@ export default function LoadMoreList({
   return (
     <div className="flex flex-col gap-4">
       {items.map((m) => (
-        <MemoryCard key={m.id} memory={m} />
+        <MemoryCard key={m.id} memory={m} showActions />
       ))}
       {hasMore && (
         <button

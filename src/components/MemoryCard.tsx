@@ -1,5 +1,6 @@
 import type { PublicMemory } from "@/lib/memories";
 import { EMOTION_LABELS, type Emotion } from "@/lib/constants";
+import ReactionBar from "@/components/ReactionBar";
 
 export default function MemoryCard({
   memory,
@@ -46,7 +47,7 @@ export default function MemoryCard({
         </div>
       )}
 
-      {showActions && <div data-slot="actions" />}
+      {showActions && <ReactionBar memoryId={memory.id} initialReactions={memory.reactions} />}
     </article>
   );
 }
