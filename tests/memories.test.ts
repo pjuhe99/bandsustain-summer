@@ -93,11 +93,26 @@ test("hashIp는 64자 hex이고 결정적", () => {
   assert.equal(hashIp("1.2.3.4", "sec"), hashIp("1.2.3.4", "sec"));
 });
 
-test("getClientIp는 X-Forwarded-For 첫 값을 읽고 없으면 0.0.0.0", () => {
+test("getClientIp는 X-Forwarded-For 마지막 값을 읽고 없으면 0.0.0.0", () => {
   const h1 = new Headers({ "x-forwarded-for": "9.9.9.9, 1.1.1.1" });
-  assert.equal(getClientIp({ headers: h1 }), "9.9.9.9");
+  assert.equal(getClientIp({ headers: h1 }), "1.1.1.1");
   const h2 = new Headers();
   assert.equal(getClientIp({ headers: h2 }), "0.0.0.0");
+});
+
+test("getClientIp: 단일 값이면 그 값을 그대로 사용", () => {
+  const h = new Headers({ "x-forwarded-for": "1.2.3.4" });
+  assert.equal(getClientIp({ headers: h }), "1.2.3.4");
+});
+
+test("getClientIp: 위조된 첫 값이 있어도 Apache가 append한 마지막 값을 신뢰", () => {
+  const h = new Headers({ "x-forwarded-for": "9.9.9.9, 5.6.7.8" });
+  assert.equal(getClientIp({ headers: h }), "5.6.7.8");
+});
+
+test("getClientIp: 헤더 없으면 0.0.0.0", () => {
+  const h = new Headers();
+  assert.equal(getClientIp({ headers: h }), "0.0.0.0");
 });
 
 test("getRandomMemory는 excludeIds 제외", async () => {
