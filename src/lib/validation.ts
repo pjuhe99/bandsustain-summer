@@ -12,3 +12,6 @@ export const memoryInputSchema = z.object({
   client_key: z.string().uuid(),
 });
 export type MemoryInput = z.infer<typeof memoryInputSchema>;
+
+export const memoryManageSchema = memoryInputSchema.omit({ client_key: true, question_id: true });
+export type MemoryManageInput = z.infer<typeof memoryManageSchema>;

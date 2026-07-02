@@ -70,6 +70,32 @@ export async function getMemoryByToken(pool: mysql.Pool, token: string): Promise
   return arr[0] ? toPublic(arr[0]) : null;
 }
 
+export async function updateMemoryByToken(
+  pool: mysql.Pool,
+  token: string,
+  patch: { year: number; content: string; nickname: string; emotion: string; photoRelPath?: string | null }
+): Promise<boolean> {
+  const [rows] = await pool.query("SELECT status FROM memories WHERE manage_token = ?", [token]);
+  const row = (rows as { status: string }[])[0];
+  if (!row) return false;
+  if (row.status === "deleted") return false;
+
+  const fields = ["year = ?", "content = ?", "nickname = ?", "emotion = ?"];
+  const params: unknown[] = [patch.year, patch.content, patch.nickname, patch.emotion];
+  if (patch.photoRelPath !== undefined) {
+    fields.push("photo_path = ?");
+    params.push(patch.photoRelPath);
+  }
+  params.push(token);
+  const [res] = await pool.query(`UPDATE memories SET ${fields.join(", ")} WHERE manage_token = ?`, params);
+  return (res as mysql.ResultSetHeader).affectedRows > 0;
+}
+
+export async function deleteMemoryByToken(pool: mysql.Pool, token: string): Promise<boolean> {
+  const [res] = await pool.query("UPDATE memories SET status = 'deleted' WHERE manage_token = ? AND status != 'deleted'", [token]);
+  return (res as mysql.ResultSetHeader).affectedRows > 0;
+}
+
 export async function listByYear(
   pool: mysql.Pool,
   year: number,
