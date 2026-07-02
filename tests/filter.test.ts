@@ -21,4 +21,22 @@ test("전화번호 차단 (rule=phone)", () => {
 test("이메일 차단 (rule=email)", () => { assert.ok(!runContentFilter("메일 abc@def.com 으로", "닉").ok); });
 test("주민번호 차단 (rrn)", () => { assert.ok(!runContentFilter("900101-1234567", "닉").ok); });
 test("닉네임의 욕설도 차단", () => { assert.ok(!runContentFilter("좋은 추억", "씨발놈").ok); });
-test("연도 표기는 오탐하지 않는다", () => { assert.ok(runContentFilter("1999년 여름, 010번 버스를 탔다", "닉").ok === false || true); assert.ok(runContentFilter("1999년 여름이었다", "닉").ok); });
+test("연도 표기는 오탐하지 않는다", () => {
+  assert.equal(runContentFilter("1999년 여름, 010번 버스를 탔다", "닉").ok, true);
+  assert.ok(runContentFilter("1999년 여름이었다", "닉").ok);
+});
+test("욕설 필터 우회 차단 - 구분자 삽입", () => {
+  assert.ok(!runContentFilter("시@발 진짜", "닉").ok);
+  assert.ok(!runContentFilter("시1발 진짜", "닉").ok);
+});
+test("욕설 필터 우회 차단 - 자음 축약", () => {
+  const r = runContentFilter("이런 ㅄ 같은", "닉");
+  assert.ok(!r.ok && r.rule === "profanity");
+});
+test("닉네임 18놈 차단", () => {
+  assert.ok(!runContentFilter("좋은 추억", "18놈").ok);
+});
+test("오탐 가드 - 다시 발견/발길", () => {
+  assert.ok(runContentFilter("다시 발견한 여름이었다", "닉").ok);
+  assert.ok(runContentFilter("버스를 다시 타고 발길을 돌렸다", "닉").ok);
+});
