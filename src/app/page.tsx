@@ -1,9 +1,15 @@
 import Link from "next/link";
 import QuestionDraw from "@/components/QuestionDraw";
 import { currentYearKST } from "@/lib/constants";
+import { getPool } from "@/lib/db";
+import { listYearCounts } from "@/lib/memories";
 
-export default function Home() {
-  const year = currentYearKST();
+// listYearCounts는 요청마다 최신 연도를 반영해야 하므로 정적 프리렌더링을 막는다.
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const counts = await listYearCounts(getPool());
+  const year = counts.length > 0 ? Math.max(...counts.map((c) => c.year)) : currentYearKST();
 
   return (
     <div className="mx-auto max-w-xl px-5 py-10">

@@ -137,6 +137,19 @@ test("listFiltered도 public만 대상으로 한다", async () => {
   assert.equal(list.length, 0);
 });
 
+test("감정+소재 조합 필터", async () => {
+  await createMemory(pool, input({ emotion: "longing", content: "그리운 여름" }), null);
+  await createMemory(pool, input({ emotion: "joy", content: "즐거운 여름" }), null);
+  const byEmotion = await listFiltered(pool, { emotion: "longing", limit: 10 });
+  assert.equal(byEmotion.length, 1);
+  assert.equal(byEmotion[0].content, "그리운 여름");
+  // 소재는 시드 질문의 material_tags 사용: qid 질문의 첫 태그로 조회
+  const [qrow] = await pool.query("SELECT material_tags FROM questions WHERE id=?", [qid]);
+  const tag = JSON.parse((qrow as { material_tags: string }[])[0].material_tags)[0];
+  const byMaterial = await listFiltered(pool, { material: tag, limit: 10 });
+  assert.equal(byMaterial.length, 2);
+});
+
 test("listYearCounts는 public 게시물 수를 연도별로 집계한다", async () => {
   await createMemory(pool, input({ year: 2005 }), null);
   await createMemory(pool, input({ year: 2005 }), null);
