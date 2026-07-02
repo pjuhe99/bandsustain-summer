@@ -1,0 +1,905 @@
+[
+  {
+    "category": "people",
+    "text": "유난히 늦게까지 함께 밖에 있었던 사람은 누구였나요?",
+    "materials": [
+      "친구",
+      "밤"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "여름마다 꼭 만났던 사람이 있었나요?",
+    "materials": [
+      "친구"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "이름만 들어도 그해 여름이 떠오르는 사람이 있나요?",
+    "materials": [
+      "친구",
+      "사랑"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "그해 여름, 가장 자주 전화하던 사람은 누구였나요?",
+    "materials": [
+      "친구",
+      "사랑"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "여름밤 산책을 함께한 사람이 있었나요?",
+    "materials": [
+      "밤",
+      "동네"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "소나기를 같이 피했던 사람을 기억하나요?",
+    "materials": [
+      "장마",
+      "친구"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "방학이 끝나고 가장 먼저 보고 싶었던 사람은 누구였나요?",
+    "materials": [
+      "방학",
+      "학교"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "그 여름에 처음 만난 사람 중 지금도 떠오르는 사람이 있나요?",
+    "materials": [
+      "친구",
+      "사랑"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "함께 수박을 나눠 먹던 사람은 누구였나요?",
+    "materials": [
+      "가족",
+      "음식"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "여름휴가를 같이 떠났던 사람은 누구였나요?",
+    "materials": [
+      "가족",
+      "여행"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "더위를 핑계로 자주 만났던 사람이 있었나요?",
+    "materials": [
+      "친구",
+      "사랑"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "그해 여름, 매일 같이 걷던 사람이 있었나요?",
+    "materials": [
+      "친구",
+      "동네"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "여름밤 옥상이나 평상에서 이야기 나눈 사람은 누구였나요?",
+    "materials": [
+      "가족",
+      "밤"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "부채질을 해주던 사람을 기억하나요?",
+    "materials": [
+      "가족"
+    ]
+  },
+  {
+    "category": "people",
+    "text": "그해 여름 가장 많이 웃게 해준 사람은 누구였나요?",
+    "materials": [
+      "친구"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "가장 멀리 떠났던 여름은 몇 년이었나요?",
+    "materials": [
+      "여행"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "여름마다 다시 찾던 장소가 있었나요?",
+    "materials": [
+      "여행",
+      "동네"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "길을 잃었지만 오래 기억에 남은 곳은 어디인가요?",
+    "materials": [
+      "여행"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "처음 바다를 본 여름을 기억하나요?",
+    "materials": [
+      "바다"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "그해 여름 가장 오래 머문 장소는 어디였나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "계곡물에 발을 담갔던 곳은 어디였나요?",
+    "materials": [
+      "계곡"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "더위를 피해 숨어들던 장소가 있었나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "여름밤 불꽃놀이를 봤던 곳은 어디였나요?",
+    "materials": [
+      "밤",
+      "바다"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "기차나 버스를 타고 떠났던 여름 여행지가 있나요?",
+    "materials": [
+      "여행"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "그늘이 좋아서 자주 앉아 있던 자리가 있었나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "지금은 사라진, 여름마다 가던 곳이 있나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "텐트나 민박에서 잠들었던 밤을 기억하나요?",
+    "materials": [
+      "여행",
+      "밤"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "동네에서 가장 시원했던 곳은 어디였나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "여름 축제나 장터에 갔던 기억이 있나요?",
+    "materials": [
+      "동네",
+      "음식"
+    ]
+  },
+  {
+    "category": "place",
+    "text": "창밖 풍경이 기억에 남는 여름 길이 있나요?",
+    "materials": [
+      "여행"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "가장 자주 먹었던 아이스크림은 무엇이었나요?",
+    "materials": [
+      "음식"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "그해 여름 가방에 늘 들어 있던 물건은 무엇이었나요?",
+    "materials": [
+      "학교"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "편의점 앞에서 자주 먹었던 것은 무엇이었나요?",
+    "materials": [
+      "음식",
+      "동네"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "여름이면 생각나는 집 밥상 메뉴가 있나요?",
+    "materials": [
+      "가족",
+      "음식"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "수박을 어떻게 먹는 걸 좋아했나요?",
+    "materials": [
+      "음식",
+      "가족"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "그해 여름 아껴 쓰던 물건은 무엇이었나요?",
+    "materials": [
+      "음식"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "얼음을 띄워 마시던 음료는 무엇이었나요?",
+    "materials": [
+      "음식"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "냇가나 바닷가에서 먹었던 음식 중 기억나는 것이 있나요?",
+    "materials": [
+      "음식",
+      "바다"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "여름밤 야식으로 자주 먹던 것은 무엇이었나요?",
+    "materials": [
+      "음식",
+      "밤"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "그해 여름 새로 산 물건 중 가장 아꼈던 것은 무엇인가요?",
+    "materials": [
+      "음식"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "방학 때마다 사 모으던 것이 있었나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "팥빙수를 처음 먹었던 여름을 기억하나요?",
+    "materials": [
+      "음식"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "여름 냄새가 나는 물건이 있나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "손에 쥐고 다니던 부채나 선풍기가 있었나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "food",
+    "text": "그해 여름 도시락이나 간식 중 떠오르는 것이 있나요?",
+    "materials": [
+      "음식",
+      "학교"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "아직도 기억나는 여름밤의 소리는 무엇인가요?",
+    "materials": [
+      "밤"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "비가 오기 직전 어떤 냄새가 났나요?",
+    "materials": [
+      "장마"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "가장 뜨거웠던 오후에 무엇을 하고 있었나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "매미 소리를 들으며 무엇을 하고 있었나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "장맛비가 그친 뒤의 하늘을 기억하나요?",
+    "materials": [
+      "장마"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "여름밤 바람이 가장 시원했던 순간은 언제였나요?",
+    "materials": [
+      "밤"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "소나기를 만났던 날을 기억하나요?",
+    "materials": [
+      "장마"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "한여름 낮잠에서 깼을 때의 기분을 기억하나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "그해 여름 가장 시원했던 순간은 언제였나요?",
+    "materials": [
+      "바다",
+      "계곡"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "밤하늘의 별이나 달이 유난히 기억나는 여름이 있나요?",
+    "materials": [
+      "밤"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "뜨거운 아스팔트 위 아지랑이를 본 기억이 있나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "천둥소리에 잠을 설친 밤이 있었나요?",
+    "materials": [
+      "장마",
+      "밤"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "에어컨 없이 버티던 여름밤을 기억하나요?",
+    "materials": [
+      "밤",
+      "가족"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "비 오는 날 창가에서 무엇을 하고 있었나요?",
+    "materials": [
+      "장마"
+    ]
+  },
+  {
+    "category": "weather",
+    "text": "여름 저녁 노을이 기억에 남는 날이 있나요?",
+    "materials": [
+      "동네",
+      "밤"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "미루고 또 미뤘던 여름방학 숙제는 무엇이었나요?",
+    "materials": [
+      "방학",
+      "학교"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "해가 질 때까지 집에 들어가지 않았던 날이 있나요?",
+    "materials": [
+      "방학",
+      "동네"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "선풍기 앞에서 자주 하던 장난은 무엇이었나요?",
+    "materials": [
+      "가족",
+      "방학"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "방학 아침마다 가장 먼저 하던 일은 무엇이었나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "여름방학 일기에 무엇을 적었나요?",
+    "materials": [
+      "방학",
+      "학교"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "방학 때 자주 가던 학원이나 도서관이 있었나요?",
+    "materials": [
+      "방학",
+      "동네"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "여름 낮에 몰래 하던 놀이가 있었나요?",
+    "materials": [
+      "방학",
+      "친구"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "개학 전날 밤 무엇을 하고 있었나요?",
+    "materials": [
+      "방학",
+      "학교",
+      "밤"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "물놀이하고 돌아온 저녁의 기억이 있나요?",
+    "materials": [
+      "계곡",
+      "바다"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "여름날 심부름 갔던 길을 기억하나요?",
+    "materials": [
+      "동네",
+      "가족"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "평상이나 마루에서 보낸 오후가 있었나요?",
+    "materials": [
+      "가족",
+      "동네"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "그해 여름 매일 반복하던 일과가 있었나요?",
+    "materials": [
+      "일",
+      "방학"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "라디오나 TV 앞에서 보낸 여름 오후를 기억하나요?",
+    "materials": [
+      "방학",
+      "음악"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "방학 숙제 말고 스스로 해보고 싶었던 일이 있었나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "vacation",
+    "text": "여름밤 잠들기 전 무엇을 하며 시간을 보냈나요?",
+    "materials": [
+      "밤",
+      "방학"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름 가장 많이 들었던 노래는 무엇이었나요?",
+    "materials": [
+      "음악"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "사진 속 옷차림만으로 연도가 떠오르는 여름이 있나요?",
+    "materials": [
+      "친구"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "밤을 새우게 했던 게임이나 방송이 있었나요?",
+    "materials": [
+      "밤"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름 유행하던 것 중 기억나는 것이 있나요?",
+    "materials": [
+      "친구"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "노래방에서 꼭 부르던 여름 노래가 있었나요?",
+    "materials": [
+      "음악",
+      "친구"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름 극장에서 본 영화를 기억하나요?",
+    "materials": [
+      "친구",
+      "사랑"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "카세트테이프나 CD, MP3로 듣던 여름 노래가 있나요?",
+    "materials": [
+      "음악"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름의 헤어스타일이나 패션을 기억하나요?",
+    "materials": [
+      "친구"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "친구들과 주고받던 메시지나 쪽지를 기억하나요?",
+    "materials": [
+      "친구",
+      "학교"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름 온 나라를 들썩이게 한 일이 있었나요?",
+    "materials": [
+      "동네"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "여름밤 라디오에서 흘러나오던 목소리를 기억하나요?",
+    "materials": [
+      "음악",
+      "밤"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름 즐겨 보던 프로그램은 무엇이었나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "축구나 야구 경기를 함께 응원한 여름이 있나요?",
+    "materials": [
+      "가족",
+      "친구"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "그해 여름 처음 써본 기계나 서비스가 있나요?",
+    "materials": [
+      "일"
+    ]
+  },
+  {
+    "category": "era",
+    "text": "지금 들으면 그 여름으로 돌아가는 노래는 무엇인가요?",
+    "materials": [
+      "음악"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 혼자 떠났던 여름은 몇 년이었나요?",
+    "materials": [
+      "여행"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 밤늦게까지 놀아본 날을 기억하나요?",
+    "materials": [
+      "밤",
+      "친구"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "무서웠지만 결국 해낸 일은 무엇이었나요?",
+    "materials": [
+      "일"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 수영에 성공한 여름을 기억하나요?",
+    "materials": [
+      "바다",
+      "계곡"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 아르바이트를 했던 여름은 언제였나요?",
+    "materials": [
+      "일"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 좋아한다고 말해본 여름이 있나요?",
+    "materials": [
+      "사랑"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 바다에 들어가 본 날을 기억하나요?",
+    "materials": [
+      "바다"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음으로 혼자 무언가를 만들어 본 여름이 있나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 밤기차나 밤버스를 타 본 여름을 기억하나요?",
+    "materials": [
+      "여행",
+      "밤"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "그해 여름 처음 배운 것은 무엇이었나요?",
+    "materials": [
+      "방학",
+      "학교"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음으로 부모님 없이 보낸 여름밤이 있었나요?",
+    "materials": [
+      "가족",
+      "밤"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 캠핑이나 야영을 해본 여름을 기억하나요?",
+    "materials": [
+      "여행",
+      "계곡"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 번 돈으로 무엇을 샀나요?",
+    "materials": [
+      "일"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 자전거로 멀리까지 가본 여름이 있나요?",
+    "materials": [
+      "동네",
+      "친구"
+    ]
+  },
+  {
+    "category": "first",
+    "text": "처음 친구들끼리만 떠난 여행은 언제였나요?",
+    "materials": [
+      "친구",
+      "여행"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "다시 돌아가 한마디를 건네고 싶은 여름이 있나요?",
+    "materials": [
+      "사랑"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "다시는 만나지 못한 사람과 보낸 여름이 있나요?",
+    "materials": [
+      "사랑",
+      "친구"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "끝난 뒤에야 소중함을 알았던 여름은 언제였나요?",
+    "materials": [
+      "가족",
+      "사랑"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "그 여름에 미처 하지 못한 말이 있나요?",
+    "materials": [
+      "사랑"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "마지막인 줄 모르고 보낸 여름이 있었나요?",
+    "materials": [
+      "가족",
+      "친구"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "여름이 끝나는 게 유난히 아쉬웠던 해가 있나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "이사나 전학으로 헤어졌던 여름을 기억하나요?",
+    "materials": [
+      "친구",
+      "학교",
+      "동네"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "지금은 갈 수 없는 곳에서 보낸 여름이 있나요?",
+    "materials": [
+      "동네",
+      "여행"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "그 여름의 나에게 해주고 싶은 말이 있나요?",
+    "materials": [
+      "방학"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "문득 떠오르면 마음이 저릿한 여름 장면이 있나요?",
+    "materials": [
+      "사랑"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "함께 여름을 보내고 멀어진 친구가 있나요?",
+    "materials": [
+      "친구"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "돌아보면 가장 빛났던 여름은 몇 년이었나요?",
+    "materials": [
+      "친구",
+      "방학"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "여름마다 떠오르는 그리운 얼굴이 있나요?",
+    "materials": [
+      "가족",
+      "사랑"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "놓쳐버려서 아직 아쉬운 여름의 기회가 있나요?",
+    "materials": [
+      "일",
+      "사랑"
+    ]
+  },
+  {
+    "category": "longing",
+    "text": "그 여름으로 딱 하루만 돌아간다면 무엇을 하고 싶나요?",
+    "materials": [
+      "가족",
+      "친구"
+    ]
+  }
+]
