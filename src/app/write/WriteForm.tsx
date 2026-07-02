@@ -26,6 +26,7 @@ export default function WriteForm() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const clientKeyRef = useRef<string>("");
+  const isComposingRef = useRef(false);
   if (!clientKeyRef.current) {
     clientKeyRef.current = crypto.randomUUID();
   }
@@ -114,6 +115,7 @@ export default function WriteForm() {
 
   async function submit() {
     if (!question) return;
+    if (submitting) return;
     setGeneralError(null);
     setNetworkError(false);
     if (!validate()) return;
@@ -202,6 +204,18 @@ export default function WriteForm() {
           value={content}
           onChange={(e) => {
             const v = e.target.value;
+            if (isComposingRef.current) {
+              setContent(v);
+              return;
+            }
+            setContent(charCount(v) > 120 ? truncateToCount(v, 120) : v);
+          }}
+          onCompositionStart={() => {
+            isComposingRef.current = true;
+          }}
+          onCompositionEnd={(e) => {
+            isComposingRef.current = false;
+            const v = e.currentTarget.value;
             setContent(charCount(v) > 120 ? truncateToCount(v, 120) : v);
           }}
           className="mt-2 w-full resize-none rounded-xl border border-line px-4 py-3 text-ink outline-none focus:border-sky"

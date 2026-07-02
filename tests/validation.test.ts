@@ -9,6 +9,12 @@ test("연도 하한 1900 / 상한 현재연도", () => {
   assert.ok(!memoryInputSchema.safeParse({ ...valid, year: 1899 }).success);
   assert.ok(!memoryInputSchema.safeParse({ ...valid, year: new Date().getFullYear() + 1 }).success);
 });
+test("연도 하한 미달 시 한국어 오류 메시지", () => {
+  const result = memoryInputSchema.safeParse({ ...valid, year: 1899 });
+  assert.ok(!result.success);
+  const message = result.error?.issues[0]?.message ?? "";
+  assert.ok(message.includes("1900"), `expected message to include "1900", got: ${message}`);
+});
 test("본문 120자 초과 거부, 정확히 120자는 허용", () => {
   assert.ok(memoryInputSchema.safeParse({ ...valid, content: "가".repeat(120) }).success);
   assert.ok(!memoryInputSchema.safeParse({ ...valid, content: "가".repeat(121) }).success);
