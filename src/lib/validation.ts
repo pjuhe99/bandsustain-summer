@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EMOTIONS, MIN_YEAR, currentYearKST } from "./constants";
+import { EMOTIONS, MIN_YEAR, currentYearKST, CATEGORIES, MATERIALS } from "./constants";
 
 export function charCount(s: string): number { return [...s].length; }
 
@@ -15,3 +15,24 @@ export type MemoryInput = z.infer<typeof memoryInputSchema>;
 
 export const memoryManageSchema = memoryInputSchema.omit({ client_key: true, question_id: true });
 export type MemoryManageInput = z.infer<typeof memoryManageSchema>;
+
+const questionText = z
+  .string()
+  .transform((s) => s.trim())
+  .refine((s) => s.length >= 1, "질문을 입력해주세요")
+  .refine((s) => s.length <= 200, "질문은 200자까지예요");
+
+export const questionInputSchema = z.object({
+  category: z.enum(CATEGORIES),
+  text: questionText,
+  material_tags: z.array(z.enum(MATERIALS)).max(MATERIALS.length),
+});
+export type QuestionInput = z.infer<typeof questionInputSchema>;
+
+export const questionPatchSchema = z.object({
+  category: z.enum(CATEGORIES).optional(),
+  text: questionText.optional(),
+  material_tags: z.array(z.enum(MATERIALS)).max(MATERIALS.length).optional(),
+  is_active: z.boolean().optional(),
+});
+export type QuestionPatchInput = z.infer<typeof questionPatchSchema>;
