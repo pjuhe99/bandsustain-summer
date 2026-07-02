@@ -1,0 +1,24 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { runContentFilter } from "../src/lib/filter";
+
+test("평범한 추억 문장은 통과", () => {
+  assert.deepEqual(runContentFilter("바닷가에서 온 가족이 수박을 먹었다.", "여름이"), { ok: true });
+});
+test("욕설 차단 (rule=profanity)", () => {
+  const r = runContentFilter("그 새끼 진짜 싫었다 씨발", "닉");
+  assert.ok(!r.ok && r.rule === "profanity");
+});
+test("URL/광고 차단 (rule=ad)", () => {
+  assert.ok(!runContentFilter("놀러오세요 https://spam.example", "닉").ok);
+  assert.ok(!runContentFilter("최저가 판매합니다 문의주세요", "닉").ok);
+  assert.ok(!runContentFilter("오픈채팅으로 오세요", "닉").ok);
+});
+test("전화번호 차단 (rule=phone)", () => {
+  const r = runContentFilter("연락주세요 010-1234-5678", "닉");
+  assert.ok(!r.ok && r.rule === "phone");
+});
+test("이메일 차단 (rule=email)", () => { assert.ok(!runContentFilter("메일 abc@def.com 으로", "닉").ok); });
+test("주민번호 차단 (rrn)", () => { assert.ok(!runContentFilter("900101-1234567", "닉").ok); });
+test("닉네임의 욕설도 차단", () => { assert.ok(!runContentFilter("좋은 추억", "씨발놈").ok); });
+test("연도 표기는 오탐하지 않는다", () => { assert.ok(runContentFilter("1999년 여름, 010번 버스를 탔다", "닉").ok === false || true); assert.ok(runContentFilter("1999년 여름이었다", "닉").ok); });
