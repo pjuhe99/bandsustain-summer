@@ -1,9 +1,12 @@
 export type FilterResult = { ok: true } | { ok: false; rule: string; message: string };
 
 const PROFANITY = ["씨발","시발","씨빨","ㅅㅂ","좆","존나","병신","븅신","개새끼","개새기","새끼야","미친놈","미친년","지랄","니미","엿먹","꺼져라","닥쳐라","ㅄ","18놈"];
-// 단어를 "다시 발견"류 정상 문장과 혼동할 위험이 있는 항목만 개별적으로 negative lookbehind를 적용한다.
-const PROFANITY_LOOKBEHIND: Record<string, string> = { "시발": "(?<!다)" };
-const FILLER = "[\\s\\W\\d_]*";
+// 무공백 인접 조합("다시발견", "무시발언", "역시발")과 혼동할 위험이 있는 항목만 negative lookbehind를 적용한다.
+const PROFANITY_LOOKBEHIND: Record<string, string> = { "시발": "(?<![다무역])" };
+// 욕설 글자 사이에 허용하는 필러: 기호·숫자·라틴문자만. 한글(가-힣, 자모)과 공백은 제외 —
+// 공백 분리("씨 발")를 놓치는 대신 정상 문장 오탐을 막는 의도된 트레이드오프(악용은 신고 플로우가 받는다).
+// 필드 경계(\n)도 필러가 아니므로 content+nickname 경계를 넘어 매칭하지 않는다.
+const FILLER = "[^\\s가-힣ㄱ-ㅎㅏ-ㅣ]{0,2}";
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
