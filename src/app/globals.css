@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-paper: #ffffff; /* 페이지 배경 */
+  --color-sky-wash: #eaf6fd; /* 옅은 하늘 배경 섹션 */
+  --color-sky: #3ba7dc; /* 주 하늘색 (버튼/링크) */
+  --color-sky-deep: #1e7fb8; /* hover/강조 */
+  --color-sun: #ffc93c; /* 노랑 포인트 */
+  --color-melon: #ff6b57; /* 여름빛 빨강 포인트 (극소량) */
+  --color-ink: #17313f; /* 본문 텍스트 */
+  --color-ink-soft: #5b7280; /* 메타 텍스트 */
+  --color-line: #dcebf4; /* 구분선/보더 */
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
