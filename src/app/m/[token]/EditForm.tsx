@@ -140,7 +140,10 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
       }
 
       if (res.status === 422) {
-        handleRemovePhoto();
+        if (photoPreview) URL.revokeObjectURL(photoPreview);
+        setPhotoFile(null);
+        setPhotoPreview(null);
+        if (fileInputRef.current) fileInputRef.current.value = "";
         setGeneralError("사진 업로드에 실패했어요. 사진을 제거하거나 다른 사진을 선택해주세요.");
         setSubmitting(false);
         return;
