@@ -149,6 +149,18 @@ body {
     opacity: 0.6;
   }
 
+  /* 클릭 가능한 카드: hover 시 살짝 떠오르는 리프트 */
+  .card-lift {
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 44px -16px rgb(31 59 92 / 0.28),
+      0 4px 12px rgb(31 59 92 / 0.08);
+  }
+
   /* 텍스트 링크: 자간 넓게 + 부드럽게 그어지는 밑줄 */
   .link-fancy {
     color: var(--color-sky-deep);
@@ -173,14 +185,32 @@ body {
   }
 }
 
+/* 롤링 문구 등장 효과 */
+.fade-swap {
+  animation: fade-swap 600ms ease;
+}
+
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sky-scene .cloud,
-  .btn-primary::after {
+  .btn-primary::after,
+  .fade-swap {
     animation: none;
   }
 
   .btn-primary:hover:not(:disabled),
-  .btn-ghost:hover:not(:disabled) {
+  .btn-ghost:hover:not(:disabled),
+  .card-lift:hover {
     transform: none;
   }
 }
