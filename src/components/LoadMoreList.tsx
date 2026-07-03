@@ -47,7 +47,7 @@ export default function LoadMoreList({
           type="button"
           onClick={loadMore}
           disabled={loading}
-          className="rounded-full border border-line px-5 py-3 text-center text-sm font-semibold text-sky-deep transition hover:bg-sky-wash disabled:opacity-60"
+          className="btn-ghost px-5 py-3 text-center text-sm font-semibold text-sky-deep"
         >
           {loading ? "불러오는 중..." : "더 보기"}
         </button>

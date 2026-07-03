@@ -183,7 +183,7 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
 
   if (deleted) {
     return (
-      <div className="rounded-2xl border border-line bg-paper p-6 text-center">
+      <div className="card-float p-6 text-center">
         <p className="text-base font-semibold text-ink">삭제되었어요.</p>
       </div>
     );
@@ -192,9 +192,9 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
   return (
     <div className="flex flex-col gap-6">
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <div className="rounded-2xl bg-sky-wash px-5 py-6">
+        <div className="card-float px-5 py-6">
           <p className="text-xs text-ink-soft">이 질문에 답했어요</p>
-          <p className="mt-1 text-lg font-bold leading-snug text-ink">{memory.question_text}</p>
+          <p className="mt-1 font-serif text-lg font-bold leading-snug text-night">{memory.question_text}</p>
         </div>
 
         <div>
@@ -208,7 +208,7 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
             placeholder="예: 1999"
             value={year}
             onChange={(e) => setYear(e.target.value.replace(/[^0-9]/g, "").slice(0, 4))}
-            className="mt-2 w-full rounded-xl border border-line px-4 py-3 text-ink outline-none focus:border-sky"
+            className="mt-2 w-full rounded-xl border border-line bg-white/75 px-4 py-3 text-ink outline-none backdrop-blur-sm transition focus:border-sky"
           />
           {fieldErrors.year && <p className="mt-1 text-xs text-melon">{fieldErrors.year}</p>}
         </div>
@@ -238,7 +238,7 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
               const v = e.currentTarget.value;
               setContent(charCount(v) > 120 ? truncateToCount(v, 120) : v);
             }}
-            className="mt-2 w-full resize-none rounded-xl border border-line px-4 py-3 text-ink outline-none focus:border-sky"
+            className="mt-2 w-full resize-none rounded-xl border border-line bg-white/75 px-4 py-3 text-ink outline-none backdrop-blur-sm transition focus:border-sky"
           />
           <div className="mt-1 flex items-center justify-between">
             <span className="text-xs text-melon">{fieldErrors.content}</span>
@@ -256,7 +256,7 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
             placeholder="닉네임"
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
-            className="mt-2 w-full rounded-xl border border-line px-4 py-3 text-ink outline-none focus:border-sky"
+            className="mt-2 w-full rounded-xl border border-line bg-white/75 px-4 py-3 text-ink outline-none backdrop-blur-sm transition focus:border-sky"
           />
           {fieldErrors.nickname && <p className="mt-1 text-xs text-melon">{fieldErrors.nickname}</p>}
         </div>
@@ -267,8 +267,8 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
             {EMOTIONS.map((e) => (
               <label
                 key={e}
-                className={`cursor-pointer rounded-full border px-3 py-2 text-center text-sm transition ${
-                  emotion === e ? "border-sky bg-sky-wash font-semibold text-sky-deep" : "border-line text-ink-soft"
+                className={`cursor-pointer rounded-full border px-3 py-2 text-center text-sm backdrop-blur-sm transition-all duration-300 ${
+                  emotion === e ? "border-sky bg-sky-wash font-semibold text-sky-deep" : "border-line bg-white/60 text-ink-soft hover:border-sky/50"
                 }`}
               >
                 <input
@@ -326,7 +326,7 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
             <button
               type="button"
               onClick={submit}
-              className="mt-2 rounded-full bg-sky px-4 py-2 text-xs font-medium text-white"
+              className="btn-primary mt-2 px-4 py-2 text-xs font-medium"
             >
               다시 시도
             </button>
@@ -336,7 +336,7 @@ export default function EditForm({ token, memory }: { token: string; memory: Pub
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-full bg-sky px-5 py-3 text-base font-semibold text-white transition hover:bg-sky-deep disabled:opacity-60"
+          className="btn-primary px-5 py-3 text-base font-semibold"
         >
           {submitting ? "수정하는 중…" : "수정하기"}
         </button>

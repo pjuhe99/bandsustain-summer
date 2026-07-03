@@ -12,7 +12,7 @@ export default async function DonePage({ params }: { params: Promise<{ token: st
 
   return (
     <div className="mx-auto max-w-xl px-5 py-10">
-      <h1 className="text-center text-xl font-bold text-ink">추억이 남았어요</h1>
+      <h1 className="text-center font-serif text-xl font-bold text-night">추억이 남았어요</h1>
 
       <div className="mt-6">
         <MemoryCard memory={memory} />
@@ -25,7 +25,7 @@ export default async function DonePage({ params }: { params: Promise<{ token: st
       <div className="mt-8">
         <Link
           href={`/year/${memory.year}`}
-          className="block rounded-full bg-sky px-5 py-3 text-center text-base font-semibold text-white transition hover:bg-sky-deep"
+          className="btn-primary block px-5 py-3 text-center text-base font-semibold"
         >
           같은 해의 여름 보기
         </Link>

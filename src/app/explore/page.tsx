@@ -15,8 +15,8 @@ function buildHref(params: { emotion?: string; material?: string }): string {
 }
 
 function chipClass(active: boolean): string {
-  return `rounded-full px-3 py-1.5 text-xs transition ${
-    active ? "bg-sky text-white" : "bg-sky-wash text-sky-deep hover:bg-sky/20"
+  return `rounded-full px-3 py-1.5 text-xs backdrop-blur-sm transition-all duration-300 ${
+    active ? "bg-sky text-white shadow-sm" : "bg-white/70 text-sky-deep hover:bg-sky-wash"
   }`;
 }
 
@@ -44,7 +44,7 @@ export default async function ExplorePage({
 
   return (
     <div className="mx-auto max-w-xl px-5 py-10">
-      <h1 className="text-center text-xl font-bold text-ink">감정·소재로 탐색하기</h1>
+      <h1 className="text-center font-serif text-xl font-bold text-night">감정·소재로 탐색하기</h1>
 
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Link href={buildHref({ material })} className={chipClass(!emotion)}>

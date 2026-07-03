@@ -45,7 +45,7 @@ export default function ManageLink({
   }
 
   return (
-    <div className="rounded-2xl border border-line bg-paper p-5">
+    <div className="card-float p-5">
       <p className="text-sm font-medium text-ink">나의 관리 링크</p>
       <div className="mt-2 flex items-center gap-2">
         <input
@@ -57,7 +57,7 @@ export default function ManageLink({
         <button
           type="button"
           onClick={handleCopy}
-          className="shrink-0 rounded-full bg-sky px-4 py-2 text-xs font-medium text-white transition hover:bg-sky-deep"
+          className="btn-primary shrink-0 px-4 py-2 text-xs font-medium"
         >
           {copied ? "복사됨" : "복사"}
         </button>

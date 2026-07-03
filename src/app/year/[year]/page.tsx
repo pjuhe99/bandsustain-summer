@@ -34,7 +34,7 @@ export default async function YearPage({ params }: { params: Promise<{ year: str
           </p>
           <Link
             href="/"
-            className="rounded-full bg-sky px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-sky-deep"
+            className="btn-primary px-5 py-3 text-center text-sm font-semibold"
           >
             내 추억 남기기
           </Link>

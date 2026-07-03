@@ -12,9 +12,9 @@ export default function MemoryCard({
   const emotionLabel = EMOTION_LABELS[memory.emotion as Emotion] ?? memory.emotion;
 
   return (
-    <article className="rounded-2xl border border-line bg-paper p-6 shadow-sm">
+    <article className="card-float p-6">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-3xl font-bold text-sky-deep">{memory.year}</span>
+        <span className="font-serif text-3xl font-bold text-night">{memory.year}</span>
         <span className="text-xs text-ink-soft">{emotionLabel}</span>
       </div>
       <p className="mt-1 text-xs text-ink-soft">{memory.question_text}</p>
@@ -28,7 +28,7 @@ export default function MemoryCard({
         />
       )}
 
-      <p className="mt-4 text-lg leading-relaxed text-ink whitespace-pre-wrap break-words">
+      <p className="mt-4 font-serif text-lg leading-relaxed text-ink whitespace-pre-wrap break-words">
         {memory.content}
       </p>
 

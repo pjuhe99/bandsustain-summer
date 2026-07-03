@@ -19,7 +19,7 @@ export default async function ManagePage({ params }: { params: Promise<{ token: 
 
   return (
     <div className="mx-auto max-w-xl px-5 py-10">
-      <h1 className="text-center text-xl font-bold text-ink">추억 관리</h1>
+      <h1 className="text-center font-serif text-xl font-bold text-night">추억 관리</h1>
 
       {memory.status === "hidden" && (
         <div className="mt-6 rounded-2xl bg-melon/10 px-5 py-4 text-sm text-melon">

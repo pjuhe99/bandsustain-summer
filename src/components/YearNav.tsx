@@ -29,15 +29,15 @@ export default function YearNav({
         {prevDisabled ? (
           <span className="text-sm text-ink-soft/40">← {prevYear}년</span>
         ) : (
-          <Link href={`/year/${prevYear}`} className="text-sm text-sky-deep underline underline-offset-4">
+          <Link href={`/year/${prevYear}`} className="link-fancy text-sm">
             ← {prevYear}년
           </Link>
         )}
-        <h1 className="text-xl font-bold text-ink">{year}년의 여름</h1>
+        <h1 className="font-serif text-xl font-bold text-night">{year}년의 여름</h1>
         {nextDisabled ? (
           <span className="text-sm text-ink-soft/40">{nextYear}년 →</span>
         ) : (
-          <Link href={`/year/${nextYear}`} className="text-sm text-sky-deep underline underline-offset-4">
+          <Link href={`/year/${nextYear}`} className="link-fancy text-sm">
             {nextYear}년 →
           </Link>
         )}
@@ -46,7 +46,7 @@ export default function YearNav({
         aria-label="연도 선택"
         value={year}
         onChange={(e) => router.push(`/year/${e.target.value}`)}
-        className="rounded-full border border-line bg-paper px-4 py-2 text-sm text-ink"
+        className="rounded-full border border-line bg-white/75 px-4 py-2 text-sm text-ink backdrop-blur-sm"
       >
         {years.map((y) => (
           <option key={y} value={y}>

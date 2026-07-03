@@ -79,7 +79,7 @@ export default function RandomClient() {
             <Link
               key={tag}
               href={`/explore?material=${encodeURIComponent(tag)}`}
-              className="rounded-full bg-sky-wash px-3 py-1 text-xs text-sky-deep transition hover:bg-sky hover:text-white"
+              className="rounded-full bg-white/70 px-3 py-1 text-xs text-sky-deep backdrop-blur-sm transition hover:bg-sky hover:text-white"
             >
               #{tag}
             </Link>
@@ -89,7 +89,7 @@ export default function RandomClient() {
 
       <Link
         href={`/year/${memory.year}`}
-        className="rounded-full bg-sky px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-sky-deep"
+        className="btn-primary px-5 py-3 text-center text-sm font-semibold"
       >
         이 여름으로 가기
       </Link>
@@ -97,7 +97,7 @@ export default function RandomClient() {
       <button
         type="button"
         onClick={() => fetchRandom()}
-        className="rounded-full border border-line px-5 py-3 text-center text-sm font-semibold text-sky-deep transition hover:bg-sky-wash"
+        className="btn-ghost px-5 py-3 text-center text-sm font-semibold text-sky-deep"
       >
         다른 추억 보기
       </button>

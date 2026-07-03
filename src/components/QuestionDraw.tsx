@@ -94,12 +94,12 @@ export default function QuestionDraw() {
 
   if (error) {
     return (
-      <div className="rounded-2xl bg-sky-wash px-6 py-12 text-center">
+      <div className="card-float px-6 py-12 text-center">
         <p className="text-ink-soft">질문을 불러오지 못했어요.</p>
         <button
           type="button"
           onClick={() => draw()}
-          className="mt-4 rounded-full bg-sky px-5 py-2 text-sm font-medium text-white transition hover:bg-sky-deep"
+          className="btn-primary mt-4 px-5 py-2 text-sm font-medium"
         >
           다시 시도
         </button>
@@ -109,7 +109,7 @@ export default function QuestionDraw() {
 
   if (loading && !question) {
     return (
-      <div className="rounded-2xl bg-sky-wash px-6 py-12 text-center text-ink-soft">
+      <div className="card-float px-6 py-12 text-center text-ink-soft">
         질문을 불러오는 중이에요…
       </div>
     );
@@ -117,13 +117,13 @@ export default function QuestionDraw() {
 
   if (!question) {
     return (
-      <div className="rounded-2xl bg-sky-wash px-6 py-12 text-center">
-        <p className="text-xl font-bold text-ink">질문을 전부 보셨어요</p>
+      <div className="card-float px-6 py-12 text-center">
+        <p className="font-serif text-xl font-bold text-night">질문을 전부 보셨어요</p>
         <p className="mt-2 text-sm text-ink-soft">덱을 다시 섞으면 처음부터 다시 만날 수 있어요.</p>
         <button
           type="button"
           onClick={() => draw(undefined, true)}
-          className="mt-5 rounded-full bg-sky px-5 py-2 text-sm font-medium text-white transition hover:bg-sky-deep"
+          className="btn-primary mt-5 px-5 py-2 text-sm font-medium"
         >
           덱 다시 섞기
         </button>
@@ -133,17 +133,17 @@ export default function QuestionDraw() {
 
   return (
     <div>
-      <div className="rounded-2xl bg-sky-wash px-6 py-12 text-center">
-        <p className="text-2xl font-bold leading-snug text-ink sm:text-3xl md:text-4xl">
+      <div className="card-float px-6 py-14 text-center sm:px-8">
+        <p className="font-serif text-2xl font-bold leading-snug text-night sm:text-3xl md:text-4xl">
           {question.text}
         </p>
       </div>
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
           onClick={handleStart}
           disabled={starting}
-          className="flex-1 rounded-full bg-sky px-5 py-3 text-base font-semibold text-white transition hover:bg-sky-deep disabled:opacity-60"
+          className="btn-primary flex-1 px-5 py-3 text-base font-semibold"
         >
           내 추억 남기기
         </button>
@@ -151,7 +151,7 @@ export default function QuestionDraw() {
           type="button"
           onClick={() => draw(question.id)}
           disabled={loading}
-          className="flex-1 rounded-full border border-line px-5 py-3 text-base font-medium text-ink transition hover:border-sky disabled:opacity-60"
+          className="btn-ghost flex-1 px-5 py-3 text-base font-medium text-ink"
         >
           다른 질문
         </button>
