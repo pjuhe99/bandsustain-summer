@@ -57,8 +57,8 @@ export default function ReactionBar({
   }
 
   return (
-    <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
-      <div className="flex gap-2">
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+      <div className="flex flex-wrap gap-1.5">
         {EMOJIS.map((e) => (
           <button
             key={e}

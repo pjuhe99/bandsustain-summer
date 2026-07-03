@@ -3,8 +3,14 @@ import bcrypt from "bcryptjs";
 import { requireCred } from "@/lib/creds";
 import { createSessionToken } from "@/lib/adminAuth";
 import { ADMIN_COOKIE } from "@/lib/adminSession";
+import { enforceRateLimit, enforceGlobalRateLimit } from "@/lib/ratelimitPolicy";
 
 export async function POST(req: NextRequest) {
+  // 무차별 대입 방어: IP별 + 전역 상한. 요청당 1초 지연만으로는 병렬 시도를 못 막으므로
+  // 카운팅 기반 제한을 함께 건다.
+  const limited = enforceRateLimit(req, "adminLogin") ?? enforceGlobalRateLimit("adminLoginGlobal");
+  if (limited) return limited;
+
   const body = await req.json().catch(() => null);
   const password = typeof body?.password === "string" ? body.password : "";
 

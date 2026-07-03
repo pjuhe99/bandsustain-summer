@@ -43,7 +43,7 @@ export type Stats = {
   daily: { date: string; count: number }[];
   total_memories: number;
   completion_rate: number | null;
-  skip_to_complete_rate: number | null;
+  view_to_complete_rate: number | null;
   year_distribution: { year: number; count: number }[];
   photo_rate: number | null;
   emotion_distribution: { emotion: string; count: number }[];
@@ -98,8 +98,11 @@ export async function getStats(pool: mysql.Pool): Promise<Stats> {
   const starts = Number(eventRow.starts ?? 0);
   const completes = Number(eventRow.completes ?? 0);
   const views = Number(eventRow.views ?? 0);
+  // 참고치: start 이벤트는 클라이언트 클릭 시에만 기록되므로(네트워크 실패·직접 작성 등으로
+  // start 없이 complete가 잡히면) completion_rate가 100%를 넘을 수 있다. 절대 지표가 아닌
+  // 추세 참고용이다.
   const completion_rate = starts > 0 ? completes / starts : null;
-  const skip_to_complete_rate = views > 0 ? completes / views : null;
+  const view_to_complete_rate = views > 0 ? completes / views : null;
 
   const [yearRows] = await pool.query(
     "SELECT year, COUNT(*) count FROM memories WHERE status != 'deleted' GROUP BY year ORDER BY year"
@@ -147,7 +150,7 @@ export async function getStats(pool: mysql.Pool): Promise<Stats> {
     daily,
     total_memories,
     completion_rate,
-    skip_to_complete_rate,
+    view_to_complete_rate,
     year_distribution,
     photo_rate,
     emotion_distribution,

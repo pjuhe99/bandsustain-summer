@@ -115,11 +115,15 @@ export async function listByYear(
 
 export async function listFiltered(
   pool: mysql.Pool,
-  opts: { emotion?: string; material?: string; limit: number; beforeId?: number }
+  opts: { year?: number; emotion?: string; material?: string; limit: number; beforeId?: number }
 ): Promise<PublicMemory[]> {
   const limit = Math.max(1, Number(opts.limit) || 20);
   const params: unknown[] = [];
   let sql = `${SELECT_PUBLIC} WHERE m.status='public'`;
+  if (opts.year != null) {
+    sql += " AND m.year = ?";
+    params.push(opts.year);
+  }
   if (opts.emotion) {
     sql += " AND m.emotion = ?";
     params.push(opts.emotion);

@@ -44,7 +44,9 @@ export default function MemoriesAdmin() {
 
   const [memories, setMemories] = useState<AdminMemoryRow[]>([]);
   const [filterBlocks, setFilterBlocks] = useState<FilterBlockRow[]>([]);
+  const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -61,8 +63,9 @@ export default function MemoriesAdmin() {
 
       const res = await fetch(`/api/admin/memories?${sp.toString()}`);
       if (!res.ok) throw new Error("failed");
-      const data = (await res.json()) as { memories: AdminMemoryRow[]; filter_blocks: FilterBlockRow[] };
+      const data = (await res.json()) as { memories: AdminMemoryRow[]; has_more: boolean; filter_blocks: FilterBlockRow[] };
       setMemories(data.memories);
+      setHasMore(data.has_more);
       setFilterBlocks(data.filter_blocks);
     } catch {
       setError("목록을 불러오지 못했어요. 잠시 후 다시 시도해주세요.");
@@ -70,6 +73,29 @@ export default function MemoriesAdmin() {
       setLoading(false);
     }
   }, []);
+
+  async function loadMore() {
+    if (memories.length === 0 || loadingMore) return;
+    setLoadingMore(true);
+    setActionError(null);
+    try {
+      const sp = new URLSearchParams({ status, before_id: String(memories[memories.length - 1].id) });
+      if (year) sp.set("year", year);
+      if (nickname) sp.set("nickname", nickname);
+      if (content) sp.set("content", content);
+      if (material) sp.set("material", material);
+
+      const res = await fetch(`/api/admin/memories?${sp.toString()}`);
+      if (!res.ok) throw new Error("failed");
+      const data = (await res.json()) as { memories: AdminMemoryRow[]; has_more: boolean };
+      setMemories((prev) => [...prev, ...data.memories]);
+      setHasMore(data.has_more);
+    } catch {
+      setError("더 불러오지 못했어요. 잠시 후 다시 시도해주세요.");
+    } finally {
+      setLoadingMore(false);
+    }
+  }
 
   useEffect(() => {
     load({ status, year, nickname, content, material });
@@ -200,6 +226,16 @@ export default function MemoriesAdmin() {
             </div>
           </div>
         ))}
+        {hasMore && (
+          <button
+            type="button"
+            onClick={loadMore}
+            disabled={loadingMore}
+            className="rounded-full border border-line px-5 py-2 text-sm font-semibold text-sky-deep hover:bg-sky-wash disabled:opacity-60"
+          >
+            {loadingMore ? "불러오는 중…" : "더 보기"}
+          </button>
+        )}
       </div>
 
       <div>

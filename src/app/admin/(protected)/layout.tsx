@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/adminSession";
+import LogoutButton from "./LogoutButton";
 
 export default async function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
   const ok = await requireAdmin();
@@ -18,9 +19,7 @@ export default async function AdminProtectedLayout({ children }: { children: Rea
         <Link href="/admin/stats" className="text-ink-soft hover:text-sky-deep">
           통계
         </Link>
-        <a href="/api/admin/logout" className="ml-auto text-ink-soft hover:text-melon">
-          로그아웃
-        </a>
+        <LogoutButton />
       </nav>
       {children}
     </div>

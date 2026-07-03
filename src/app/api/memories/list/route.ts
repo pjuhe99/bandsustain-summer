@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPool } from "@/lib/db";
-import { listByYear, listFiltered } from "@/lib/memories";
+import { listFiltered } from "@/lib/memories";
 import { EMOTIONS, MATERIALS, MIN_YEAR, currentYearKST, type Emotion } from "@/lib/constants";
 
 const DEFAULT_LIMIT = 20;
@@ -30,14 +30,14 @@ export async function GET(req: NextRequest) {
   }
 
   const pool = getPool();
-  const yearParam = sp.get("year");
 
+  const yearParam = sp.get("year");
+  let year: number | undefined;
   if (yearParam != null) {
     if (!/^\d{4}$/.test(yearParam)) return badRequest("잘못된 연도예요.");
-    const year = Number(yearParam);
-    if (year < MIN_YEAR || year > currentYearKST()) return badRequest("잘못된 연도예요.");
-    const rows = await listByYear(pool, year, { limit: limit + 1, beforeId });
-    return NextResponse.json({ memories: rows.slice(0, limit), has_more: rows.length > limit });
+    const n = Number(yearParam);
+    if (n < MIN_YEAR || n > currentYearKST()) return badRequest("잘못된 연도예요.");
+    year = n;
   }
 
   const emotionParam = sp.get("emotion");
@@ -54,6 +54,7 @@ export async function GET(req: NextRequest) {
     material = materialParam;
   }
 
-  const rows = await listFiltered(pool, { emotion, material, limit: limit + 1, beforeId });
+  // year·emotion·material은 모두 AND로 결합된다(이전엔 year가 있으면 나머지를 무시했다).
+  const rows = await listFiltered(pool, { year, emotion, material, limit: limit + 1, beforeId });
   return NextResponse.json({ memories: rows.slice(0, limit), has_more: rows.length > limit });
 }

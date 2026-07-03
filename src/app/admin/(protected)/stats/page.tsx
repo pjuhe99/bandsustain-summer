@@ -1,5 +1,7 @@
+import { redirect } from "next/navigation";
 import { getPool } from "@/lib/db";
 import { getStats, getQuestionMetrics } from "@/lib/stats";
+import { requireAdmin } from "@/lib/adminSession";
 import { CATEGORY_LABELS, EMOTION_LABELS, type Emotion } from "@/lib/constants";
 
 function pct(n: number | null): string {
@@ -25,6 +27,9 @@ function StatCard({ label, value }: { label: string; value: string }) {
 }
 
 export default async function AdminStatsPage() {
+  // layout에도 가드가 있으나, 페이지 자체에서도 인증을 명시해 다중 방어한다.
+  if (!(await requireAdmin())) redirect("/admin/login");
+
   const pool = getPool();
   const [stats, questions] = await Promise.all([getStats(pool), getQuestionMetrics(pool)]);
 
@@ -40,9 +45,12 @@ export default async function AdminStatsPage() {
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard label="누적 작성 수 (삭제 제외)" value={String(stats.total_memories)} />
         <StatCard label="작성 시작 대비 완료율" value={pct(stats.completion_rate)} />
-        <StatCard label="노출 대비 완료 전환율" value={pct(stats.skip_to_complete_rate)} />
+        <StatCard label="노출 대비 완료 전환율" value={pct(stats.view_to_complete_rate)} />
         <StatCard label="사진 첨부율" value={pct(stats.photo_rate)} />
       </section>
+      <p className="-mt-6 text-xs text-ink-soft">
+        ※ 완료율은 start 이벤트가 클라이언트 클릭 시에만 기록되어 100%를 넘을 수 있는 추세 참고치예요.
+      </p>
 
       <section>
         <h2 className="text-sm font-bold text-ink">일별 작성 수 (최근 30일)</h2>

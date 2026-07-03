@@ -165,6 +165,15 @@ test("감정+소재 조합 필터", async () => {
   assert.equal(byMaterial.length, 2);
 });
 
+test("listFiltered는 year와 emotion을 AND로 결합한다", async () => {
+  await createMemory(pool, input({ year: 2001, emotion: "joy", content: "2001즐거움" }), null);
+  await createMemory(pool, input({ year: 2001, emotion: "calm", content: "2001평온" }), null);
+  await createMemory(pool, input({ year: 2002, emotion: "joy", content: "2002즐거움" }), null);
+  const list = await listFiltered(pool, { year: 2001, emotion: "joy", limit: 10 });
+  assert.equal(list.length, 1);
+  assert.equal(list[0].content, "2001즐거움");
+});
+
 test("listYearCounts는 public 게시물 수를 연도별로 집계한다", async () => {
   await createMemory(pool, input({ year: 2005 }), null);
   await createMemory(pool, input({ year: 2005 }), null);

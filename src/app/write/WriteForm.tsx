@@ -234,10 +234,9 @@ export default function WriteForm() {
         </label>
         <input
           id="nickname"
-          maxLength={20}
           placeholder="닉네임"
           value={nickname}
-          onChange={(e) => setNickname(e.target.value)}
+          onChange={(e) => setNickname(truncateToCount(e.target.value, 20))}
           className="mt-2 w-full rounded-xl border border-line bg-white/75 px-4 py-3 text-ink outline-none backdrop-blur-sm transition focus:border-sky"
         />
         {fieldErrors.nickname && <p className="mt-1 text-xs text-melon">{fieldErrors.nickname}</p>}

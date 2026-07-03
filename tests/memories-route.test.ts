@@ -20,15 +20,17 @@ writeFileSync(process.env.DB_CREDENTIALS_PATH, testCreds);
 const { NextRequest } = await import("next/server");
 const { getPool } = await import("../src/lib/db");
 const { POST } = await import("../src/app/api/memories/route");
+const { __resetRateLimits } = await import("../src/lib/ratelimit");
 
 const pool = getPool();
 let qid: number;
 
 before(async () => {
-  const [r] = await pool.query("SELECT id FROM questions LIMIT 1");
+  const [r] = await pool.query("SELECT id FROM questions WHERE is_active = 1 LIMIT 1");
   qid = (r as { id: number }[])[0].id;
 });
 beforeEach(async () => {
+  __resetRateLimits();
   await pool.query("DELETE FROM reports");
   await pool.query("DELETE FROM reactions");
   await pool.query("DELETE FROM memories");
@@ -117,6 +119,29 @@ test("중복 제출(같은 client_key)은 complete 이벤트를 다시 기록하
   assert.equal(first.status, 201);
   const second = await POST(makeRequest(basePayload({ client_key: key })));
   assert.equal(second.status, 201);
+  const secondBody = await second.json();
+  assert.equal(secondBody.duplicated, true);
   const [ev] = await pool.query("SELECT COUNT(*) c FROM question_events WHERE event='complete'");
   assert.equal((ev as { c: number }[])[0].c, 1);
+});
+
+test("존재하지 않는 질문 id는 404, 아무 것도 저장하지 않는다(FK 500 방지)", async () => {
+  const res = await POST(makeRequest(basePayload({ question_id: 999999999 })));
+  assert.equal(res.status, 404);
+  const [cnt] = await pool.query("SELECT COUNT(*) c FROM memories");
+  assert.equal((cnt as { c: number }[])[0].c, 0);
+});
+
+test("비활성 질문으로의 작성은 400 inactive", async () => {
+  await pool.query("UPDATE questions SET is_active=0 WHERE id=?", [qid]);
+  try {
+    const res = await POST(makeRequest(basePayload()));
+    assert.equal(res.status, 400);
+    const body = await res.json();
+    assert.equal(body.error, "inactive");
+    const [cnt] = await pool.query("SELECT COUNT(*) c FROM memories");
+    assert.equal((cnt as { c: number }[])[0].c, 0);
+  } finally {
+    await pool.query("UPDATE questions SET is_active=1 WHERE id=?", [qid]);
+  }
 });

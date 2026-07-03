@@ -34,14 +34,25 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "invalid", message: "잘못된 상태예요." }, { status: 400 });
   }
 
-  const rows = await searchAdminMemories(pool, {
-    year,
-    nickname,
-    content,
-    material: materialParam,
-    status: statusParam,
-  });
-  const filterBlocks = await listRecentFilterBlocks(pool, 100);
+  const beforeIdParam = sp.get("before_id");
+  let beforeId: number | null = null;
+  if (beforeIdParam != null) {
+    const n = Number(beforeIdParam);
+    if (!Number.isInteger(n) || n <= 0) return NextResponse.json({ error: "invalid", message: "잘못된 커서예요." }, { status: 400 });
+    beforeId = n;
+  }
 
-  return NextResponse.json({ memories: rows, filter_blocks: filterBlocks });
+  const PAGE_SIZE = 50;
+  const rows = await searchAdminMemories(
+    pool,
+    { year, nickname, content, material: materialParam, status: statusParam, beforeId },
+    PAGE_SIZE + 1
+  );
+  const hasMore = rows.length > PAGE_SIZE;
+  const memories = rows.slice(0, PAGE_SIZE);
+
+  // 차단 기록은 첫 페이지에서만 함께 내려준다(더 보기 요청에는 불필요).
+  const filterBlocks = beforeId == null ? await listRecentFilterBlocks(pool, 100) : [];
+
+  return NextResponse.json({ memories, has_more: hasMore, filter_blocks: filterBlocks });
 }

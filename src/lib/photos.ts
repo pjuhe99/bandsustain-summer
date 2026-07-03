@@ -1,6 +1,6 @@
 // tsx 테스트가 직접 import하므로 "server-only" 마커는 쓰지 않는다.
-import { mkdir, writeFile } from "node:fs/promises";
-import { join, dirname } from "node:path";
+import { mkdir, writeFile, unlink } from "node:fs/promises";
+import { join, dirname, normalize } from "node:path";
 import { randomBytes } from "node:crypto";
 import sharp from "sharp";
 
@@ -26,4 +26,17 @@ export async function processAndSavePhoto(buf: Buffer, uploadDir: string, now: D
   await mkdir(dirname(abs), { recursive: true });
   await writeFile(abs, out);
   return { relPath };
+}
+
+// 교체·삭제·중복제출로 더 이상 참조되지 않는 webp를 지운다. 파일이 이미 없으면 조용히 무시.
+// relPath는 항상 우리가 생성한 "YYYY/MM/name.webp" 형태여야 하며, 경로 이탈은 차단한다.
+export async function deletePhoto(relPath: string | null | undefined, uploadDir: string): Promise<void> {
+  if (!relPath) return;
+  const norm = normalize(relPath);
+  if (norm.startsWith("..") || norm.startsWith("/") || norm.includes("\0")) return;
+  try {
+    await unlink(join(uploadDir, norm));
+  } catch {
+    // ENOENT 등은 무시 — 정리 실패가 요청 흐름을 막지 않는다.
+  }
 }

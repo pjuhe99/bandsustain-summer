@@ -94,13 +94,13 @@ test("getStats: completion_rate = completes/starts (starts=0이면 null)", async
   assert.equal(stats.completion_rate, 0.5);
 });
 
-test("getStats: skip_to_complete_rate = completes/views", async () => {
+test("getStats: view_to_complete_rate = completes/views", async () => {
   await pool.query(
     "INSERT INTO question_events (question_id, event) VALUES (?,'view'),(?,'view'),(?,'view'),(?,'view'),(?,'complete')",
     [qid, qid, qid, qid, qid]
   );
   const stats = await getStats(pool);
-  assert.equal(stats.skip_to_complete_rate, 0.25);
+  assert.equal(stats.view_to_complete_rate, 0.25);
 });
 
 test("getStats: emotion_distribution", async () => {

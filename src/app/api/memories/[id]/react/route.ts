@@ -5,10 +5,14 @@ import { react } from "@/lib/reactions";
 import { EMOJIS } from "@/lib/constants";
 import { getClientIp, hashIp } from "@/lib/iphash";
 import { requireCred } from "@/lib/creds";
+import { enforceRateLimit } from "@/lib/ratelimitPolicy";
 
 const bodySchema = z.object({ emoji: z.enum(EMOJIS) });
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const limited = enforceRateLimit(req, "react");
+  if (limited) return limited;
+
   const { id } = await params;
   const memoryId = Number(id);
   if (!Number.isInteger(memoryId) || memoryId <= 0) {

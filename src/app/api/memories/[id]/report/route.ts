@@ -3,8 +3,12 @@ import { getPool } from "@/lib/db";
 import { reportMemory } from "@/lib/reports";
 import { getClientIp, hashIp } from "@/lib/iphash";
 import { requireCred } from "@/lib/creds";
+import { enforceRateLimit } from "@/lib/ratelimitPolicy";
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const limited = enforceRateLimit(req, "report");
+  if (limited) return limited;
+
   const { id } = await params;
   const memoryId = Number(id);
   if (!Number.isInteger(memoryId) || memoryId <= 0) {

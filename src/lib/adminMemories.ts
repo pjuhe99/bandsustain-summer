@@ -22,10 +22,18 @@ export type AdminSearchFilters = {
   content: string;
   material: string;
   status: AdminStatusFilter;
+  beforeId?: number | null; // 커서 페이지네이션: 이 id보다 작은 것만
 };
+
+// LIKE 검색어의 와일드카드(%, _)와 이스케이프 문자(\)를 리터럴로 취급하도록 이스케이프한다.
+// (이스케이프 없이는 사용자가 % 하나로 전체를 매칭할 수 있었다.)
+export function escapeLike(s: string): string {
+  return s.replace(/[\\%_]/g, "\\$&");
+}
 
 // db/schema.sql 브리프의 검색 SQL 패턴을 그대로 따른다: `? IS NULL OR ...` / `? = '' OR ...` /
 // `? = 'all' OR ...` 형태로 파라미터를 두 번씩(조건 플래그용 + 비교용) 바인딩한다.
+// LIKE에는 ESCAPE '\'를 명시해 위 이스케이프가 적용되게 한다.
 const SEARCH_SQL = `
   SELECT m.id, m.year, m.content, m.nickname, m.emotion, m.status, m.report_cycle, m.created_at,
          q.material_tags,
@@ -33,10 +41,11 @@ const SEARCH_SQL = `
   FROM memories m
   JOIN questions q ON q.id = m.question_id
   WHERE (? IS NULL OR m.year = ?)
-    AND (? = '' OR m.nickname LIKE CONCAT('%', ?, '%'))
-    AND (? = '' OR m.content LIKE CONCAT('%', ?, '%'))
+    AND (? = '' OR m.nickname LIKE CONCAT('%', ?, '%') ESCAPE '\\\\')
+    AND (? = '' OR m.content LIKE CONCAT('%', ?, '%') ESCAPE '\\\\')
     AND (? = '' OR JSON_CONTAINS(q.material_tags, JSON_QUOTE(?)))
     AND (? = 'all' OR m.status = ?)
+    AND (? IS NULL OR m.id < ?)
   ORDER BY m.id DESC
   LIMIT ?`;
 
@@ -61,17 +70,22 @@ export async function searchAdminMemories(
   limit = 50
 ): Promise<AdminMemoryRow[]> {
   const { year, nickname, content, material, status } = filters;
+  const beforeId = filters.beforeId ?? null;
+  const nick = escapeLike(nickname);
+  const cont = escapeLike(content);
   const params: unknown[] = [
     year,
     year,
-    nickname,
-    nickname,
-    content,
-    content,
+    nick,
+    nick,
+    cont,
+    cont,
     material,
     material,
     status,
     status,
+    beforeId,
+    beforeId,
     Math.max(1, Math.min(limit, 200)),
   ];
   const [rows] = await pool.query(SEARCH_SQL, params);

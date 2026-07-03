@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { getPool } from "@/lib/db";
 import { pickQuestion, type DrawCandidate } from "@/lib/draw";
 import type { Category } from "@/lib/constants";
+import { enforceRateLimit } from "@/lib/ratelimitPolicy";
 
 export async function GET(req: NextRequest) {
+  const limited = enforceRateLimit(req, "draw");
+  if (limited) return limited;
+
   const sp = req.nextUrl.searchParams;
   const exclude = (sp.get("exclude") ?? "").split(",").map(Number).filter(Number.isInteger);
   const lastCategory = (sp.get("last_category") as Category) || null;
@@ -15,7 +19,10 @@ export async function GET(req: NextRequest) {
   );
   const question = pickQuestion(candidates, exclude, lastCategory);
   const events: [number, string][] = [];
-  if (Number.isInteger(skipped) && skipped > 0) events.push([skipped, "skip"]);
+  // skip 이벤트는 실제 활성 질문(현재 후보군)에 대해서만 기록해 통계 오염을 막는다.
+  if (Number.isInteger(skipped) && skipped > 0 && candidates.some((c) => c.id === skipped)) {
+    events.push([skipped, "skip"]);
+  }
   if (question) events.push([question.id, "view"]);
   if (events.length) await pool.query("INSERT INTO question_events (question_id, event) VALUES ?", [events]);
   const remaining = candidates.filter((c) => !exclude.includes(c.id) && c.id !== question?.id).length;

@@ -54,6 +54,30 @@ test("검색: 연도/닉네임/문구/상태 필터가 각각 동작", async () 
   assert.equal(byContent[0].id, a.id);
 });
 
+test("검색: LIKE 와일드카드(%, _)는 리터럴로 취급된다", async () => {
+  await createMemory(pool, input({ content: "계곡물이 차가웠다." }), null);
+  await createMemory(pool, input({ content: "바다에서 놀았다." }), null);
+  // '%'/'_'만으로 전체를 매칭하면 안 된다(이스케이프 전 버그).
+  const pct = await searchAdminMemories(pool, { year: null, nickname: "", content: "%", material: "", status: "all" });
+  assert.equal(pct.length, 0);
+  const und = await searchAdminMemories(pool, { year: null, nickname: "", content: "_", material: "", status: "all" });
+  assert.equal(und.length, 0);
+});
+
+test("검색: beforeId 커서로 이후 페이지를 가져온다", async () => {
+  const a = await createMemory(pool, input(), null);
+  const b = await createMemory(pool, input(), null);
+  const c = await createMemory(pool, input(), null);
+  const page1 = await searchAdminMemories(pool, { year: null, nickname: "", content: "", material: "", status: "all" }, 2);
+  assert.deepEqual(page1.map((r) => r.id), [c.id, b.id]);
+  const page2 = await searchAdminMemories(
+    pool,
+    { year: null, nickname: "", content: "", material: "", status: "all", beforeId: b.id },
+    2
+  );
+  assert.deepEqual(page2.map((r) => r.id), [a.id]);
+});
+
 test("검색: 상태 필터(hidden) + 신고 수는 현재 cycle 기준", async () => {
   const m = await createMemory(pool, input(), null);
   await reportMemory(pool, m.id, "hash-a");

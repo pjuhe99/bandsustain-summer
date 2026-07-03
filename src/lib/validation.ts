@@ -22,17 +22,23 @@ const questionText = z
   .refine((s) => s.length >= 1, "질문을 입력해주세요")
   .refine((s) => s.length <= 200, "질문은 200자까지예요");
 
+// 소재 태그는 중복을 제거해 저장한다(["바다","바다"] → ["바다"]).
+const materialTags = z
+  .array(z.enum(MATERIALS))
+  .max(MATERIALS.length)
+  .transform((a) => [...new Set(a)]);
+
 export const questionInputSchema = z.object({
   category: z.enum(CATEGORIES),
   text: questionText,
-  material_tags: z.array(z.enum(MATERIALS)).max(MATERIALS.length),
+  material_tags: materialTags,
 });
 export type QuestionInput = z.infer<typeof questionInputSchema>;
 
 export const questionPatchSchema = z.object({
   category: z.enum(CATEGORIES).optional(),
   text: questionText.optional(),
-  material_tags: z.array(z.enum(MATERIALS)).max(MATERIALS.length).optional(),
+  material_tags: materialTags.optional(),
   is_active: z.boolean().optional(),
 });
 export type QuestionPatchInput = z.infer<typeof questionPatchSchema>;
