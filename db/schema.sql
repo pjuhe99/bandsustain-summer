@@ -66,5 +66,6 @@ CREATE TABLE IF NOT EXISTS question_events (
   event ENUM('view','skip','start','complete') NOT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_qe (question_id, event),
-  KEY idx_qe_date (created_at)
+  KEY idx_qe_date (created_at),
+  CONSTRAINT fk_qe_question FOREIGN KEY (question_id) REFERENCES questions(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

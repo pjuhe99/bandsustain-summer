@@ -21,6 +21,14 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ toke
   if (existing.status === "deleted") {
     return NextResponse.json({ error: "deleted", message: "삭제된 추억은 수정할 수 없어요." }, { status: 403 });
   }
+  // 신고 누적으로 검토 중(hidden)인 추억은 검토가 끝날 때까지 수정할 수 없다.
+  // (삭제는 본인 철회이므로 계속 허용한다.)
+  if (existing.status === "hidden") {
+    return NextResponse.json(
+      { error: "hidden", message: "검토 중인 추억은 수정할 수 없어요. 검토가 끝난 뒤 다시 시도해주세요." },
+      { status: 403 }
+    );
+  }
 
   const declaredLen = Number(req.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_REQUEST_BYTES) {
