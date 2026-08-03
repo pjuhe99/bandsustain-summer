@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SummerSound from "@/components/SummerSound";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,10 +35,11 @@ export default function RootLayout({
           <div className="grain" />
         </div>
         <header className="sticky top-0 z-20 border-b border-white/60 bg-white/55 backdrop-blur-md">
-          <div className="mx-auto max-w-xl px-5 py-4">
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-4 px-5 py-4">
             <Link href="/" className="font-serif text-lg font-bold text-night">
               우리의 여름
             </Link>
+            <SummerSound />
           </div>
         </header>
         <main className="flex-1">{children}</main>
